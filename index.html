@@ -1,128 +1,431 @@
-<!doctype html>
-<html lang="hi">
+<!DOCTYPE html>
+<html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Typing Box</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pooja Patle — Official Website</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=Hind:wght@400;500;600&family=Inter:wght@400;500;600&family=Noto+Serif+Devanagari:wght@400;500;600&display=swap"
+    rel="stylesheet"
+  />
   <style>
     :root {
-      color-scheme: light;
-      font-family: Inter, Arial, sans-serif;
+      --ivory: #F6F0E4;
+      --sand: #EDE2CC;
+      --charcoal: #1E1B19;
+      --gold: #C9A96A;
+      --gold-dark: #8A6D34;
+      --border: rgba(30, 27, 25, 0.14);
     }
 
-    * {
-      box-sizing: border-box;
-    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
 
     body {
-      min-height: 100vh;
-      margin: 0;
+      background: var(--ivory);
+      color: var(--charcoal);
+      font-family: "Inter", sans-serif;
+      line-height: 1.65;
+    }
+
+    body.lang-hi {
+      font-family: "Hind", "Inter", sans-serif;
+    }
+
+    .serif-en { font-family: "Cormorant Garamond", Georgia, serif; }
+    .serif-hi { font-family: "Noto Serif Devanagari", serif; }
+
+    .container {
+      width: min(1080px, 92vw);
+      margin: 0 auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(246, 240, 228, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      padding: 0.9rem 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.7rem;
+      text-decoration: none;
+      color: var(--charcoal);
+      font-weight: 600;
+    }
+
+    .logo-pp {
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold-dark);
       display: grid;
       place-items: center;
-      background: #f4f7fb;
-      color: #172033;
+      font-family: "Cormorant Garamond", serif;
+      font-size: 1.05rem;
+      color: var(--gold-dark);
+      background: var(--sand);
     }
 
-    .editor-card {
-      width: min(92vw, 900px);
-      padding: 28px;
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.1rem;
+      font-size: 0.92rem;
     }
 
-    h1 {
-      margin: 0 0 16px;
-      font-size: clamp(24px, 4vw, 36px);
+    nav a {
+      text-decoration: none;
+      color: var(--charcoal);
     }
 
-    .editor-shell {
-      height: min(70vh, 620px);
+    nav a:hover { color: var(--gold-dark); }
+
+    .lang-btn {
+      border: 1px solid var(--gold-dark);
+      background: transparent;
+      color: var(--charcoal);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .lang-btn.active {
+      background: var(--charcoal);
+      color: var(--ivory);
+      border-color: var(--charcoal);
+    }
+
+    .hero {
+      padding: 4.5rem 0 3.5rem;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero .logo-pp {
+      width: 76px;
+      height: 76px;
+      margin: 0 auto 1.25rem;
+      font-size: 2rem;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.3rem, 5vw, 3.6rem);
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .tagline {
+      margin-top: 0.6rem;
+      color: var(--gold-dark);
+      font-style: italic;
+      font-size: 1.25rem;
+    }
+
+    section {
+      padding: 3.5rem 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      margin-bottom: 1.4rem;
+    }
+
+    .about-grid {
       display: grid;
-      grid-template-columns: 52px 1fr;
-      overflow: hidden;
-      border: 2px solid #d7deea;
-      border-radius: 14px;
-      background: #fff;
-      box-shadow: 0 18px 45px rgba(34, 48, 72, 0.12);
+      grid-template-columns: 280px 1fr;
+      gap: 2rem;
+      align-items: start;
     }
 
-    .line-numbers {
-      margin: 0;
-      padding: 18px 10px;
-      overflow: hidden;
-      border-right: 1px solid #e7ebf2;
-      background: #f8fafc;
-      color: #8a94a6;
-      font: 18px/1.7 Consolas, "Courier New", monospace;
-      text-align: right;
-      user-select: none;
-    }
-
-    textarea {
+    .portrait {
       width: 100%;
-      height: 100%;
-      resize: none;
-      border: 0;
-      outline: 0;
-      padding: 18px 22px;
-      color: #172033;
+      aspect-ratio: 4 / 5;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 1px solid var(--gold);
+      background: var(--sand);
+    }
+
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 1.4rem;
+    }
+
+    .book-card {
+      background: var(--sand);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .book-tag {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--gold-dark);
+      font-weight: 600;
+    }
+
+    form {
+      display: grid;
+      gap: 1rem;
+      max-width: 620px;
+    }
+
+    input, textarea {
+      width: 100%;
+      padding: 0.8rem 0.95rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
       background: #fff;
-      font: 18px/1.7 Inter, Arial, sans-serif;
+      color: var(--charcoal);
+      font: inherit;
     }
 
-    textarea::placeholder {
-      color: #a0a8b5;
+    .submit-btn {
+      width: fit-content;
+      padding: 0.8rem 1.6rem;
+      border: none;
+      border-radius: 6px;
+      background: var(--charcoal);
+      color: var(--ivory);
+      cursor: pointer;
+      font-weight: 500;
     }
 
-    .editor-shell:focus-within {
-      border-color: #6366f1;
-      box-shadow: 0 18px 45px rgba(99, 102, 241, 0.15);
+    #form-status {
+      font-size: 0.92rem;
+      color: var(--gold-dark);
+      min-height: 1.3em;
     }
 
-    @media (max-width: 600px) {
-      .editor-card {
-        width: 100%;
-        padding: 16px;
-      }
+    footer {
+      padding: 1.8rem 0;
+      text-align: center;
+      font-size: 0.88rem;
+      color: rgba(30, 27, 25, 0.72);
+    }
 
-      .editor-shell {
-        height: 72vh;
-        grid-template-columns: 42px 1fr;
-      }
-
-      .line-numbers,
-      textarea {
-        padding-top: 14px;
-        padding-bottom: 14px;
-        font-size: 16px;
-      }
-
-      textarea {
-        padding-left: 14px;
-        padding-right: 14px;
-      }
+    @media (max-width: 760px) {
+      .about-grid { grid-template-columns: 1fr; }
+      nav { gap: 0.7rem; }
     }
   </style>
 </head>
 <body>
-  <main class="editor-card">
-    <h1>Typing Box</h1>
-    <div class="editor-shell">
-      <div class="line-numbers" id="lineNumbers" aria-hidden="true">1</div>
-      <textarea id="textEditor" aria-label="Typing box" placeholder="1. यहां लिखना शुरू करें&#10;2. अगली लाइन&#10;3. अगली लाइन"></textarea>
+  <header>
+    <div class="container nav-wrap">
+      <a class="brand" href="#top">
+        <span class="logo-pp" aria-hidden="true">PP</span>
+        <span data-i18n="brand">Pooja Patle</span>
+      </a>
+
+      <nav aria-label="Primary">
+        <a href="#me" data-i18n="navAbout">About</a>
+        <a href="#b0">Zindagi Ki Talaash</a>
+        <a href="#b1">Agnivansh Ki Anugunj</a>
+        <a href="#b2">Tumhare Baad</a>
+        <a href="#contact" data-i18n="navContact">Contact</a>
+      </nav>
+
+      <div role="group" aria-label="Language switcher">
+        <button type="button" class="lang-btn active" data-lang="en">EN</button>
+        <button type="button" class="lang-btn" data-lang="hi">हिंदी</button>
+      </div>
     </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <div class="logo-pp" aria-hidden="true">PP</div>
+        <h1 class="serif-en" data-i18n="heroTitle">Pooja Patle</h1>
+        <p class="tagline serif-en" data-i18n="tagline">Beyond Words, Beyond Perspectives.</p>
+      </div>
+    </section>
+
+    <section id="me">
+      <div class="container about-grid">
+        <img
+          class="portrait"
+          src="/assets/pooja-patle.jpg"
+          alt="Pooja Patle portrait"
+        />
+        <div>
+          <h2 class="section-title" data-i18n="aboutHeading">About</h2>
+          <p data-i18n="aboutP1">
+            Add Pooja Patle's author bio here — background, writing themes, and literary journey.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title" data-i18n="booksHeading">Books</h2>
+        <div class="books-grid">
+          <article class="book-card" id="b0">
+            <span class="book-tag" data-i18n="bookLabel">Book 01</span>
+            <h3>Zindagi Ki Talaash</h3>
+            <p data-i18n="b0Desc">Add synopsis, edition details, and buy/Pothi link for Zindagi Ki Talaash.</p>
+          </article>
+
+          <article class="book-card" id="b1">
+            <span class="book-tag" data-i18n="bookLabel">Book 02</span>
+            <h3>Agnivansh Ki Anugunj</h3>
+            <p data-i18n="b1Desc">Add synopsis, edition details, and buy/Pothi link for Agnivansh Ki Anugunj.</p>
+          </article>
+
+          <article class="book-card" id="b2">
+            <span class="book-tag" data-i18n="bookLabel">Book 03</span>
+            <h3>Tumhare Baad</h3>
+            <p data-i18n="b2Desc">Add synopsis, edition details, and buy/Pothi link for Tumhare Baad.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container">
+        <h2 class="section-title" data-i18n="contactHeading">Contact</h2>
+        <form id="contact-form" action="https://formspree.io/f/your-form-id" method="POST">
+          <input type="text" name="name" required placeholder="Your Name" data-i18n-placeholder="namePh" />
+          <input type="email" name="email" required placeholder="Your Email" data-i18n-placeholder="emailPh" />
+          <textarea name="message" rows="5" required placeholder="Your Message" data-i18n-placeholder="msgPh"></textarea>
+          <button type="submit" class="submit-btn" data-i18n="sendBtn">Send Message</button>
+          <p id="form-status" role="status"></p>
+        </form>
+      </div>
+    </section>
   </main>
 
-  <script>
-    const editor = document.getElementById('textEditor');
-    const lineNumbers = document.getElementById('lineNumbers');
+  <footer>
+    <div class="container" data-i18n="footer">© Pooja Patle. All rights reserved.</div>
+  </footer>
 
-    function updateLineNumbers() {
-      const count = editor.value.split('\n').length;
-      lineNumbers.textContent = Array.from({ length: count }, (_, index) => index + 1).join('\n');
+  <script>
+    const translations = {
+      en: {
+        brand: "Pooja Patle",
+        navAbout: "About",
+        navContact: "Contact",
+        heroTitle: "Pooja Patle",
+        tagline: "Beyond Words, Beyond Perspectives.",
+        aboutHeading: "About",
+        aboutP1: "Add Pooja Patle's author bio here — background, writing themes, and literary journey.",
+        booksHeading: "Books",
+        bookLabel: "Publication",
+        b0Desc: "Add synopsis, edition details, and buy/Pothi link for Zindagi Ki Talaash.",
+        b1Desc: "Add synopsis, edition details, and buy/Pothi link for Agnivansh Ki Anugunj.",
+        b2Desc: "Add synopsis, edition details, and buy/Pothi link for Tumhare Baad.",
+        contactHeading: "Contact",
+        namePh: "Your Name",
+        emailPh: "Your Email",
+        msgPh: "Your Message",
+        sendBtn: "Send Message",
+        footer: "© Pooja Patle. All rights reserved.",
+        sending: "Sending...",
+        sent: "Thank you — your message has been sent.",
+        error: "Could not send right now. Please try again."
+      },
+      hi: {
+        brand: "पूजा पटले",
+        navAbout: "परिचय",
+        navContact: "संपर्क",
+        heroTitle: "पूजा पटले",
+        tagline: "शब्दों से परे, दृष्टिकोणों से आगे।",
+        aboutHeading: "परिचय",
+        aboutP1: "यहाँ पूजा पटले का लेखकीय परिचय, विषय और साहित्यिक यात्रा जोड़ें।",
+        booksHeading: "पुस्तकें",
+        bookLabel: "कृति",
+        b0Desc: "ज़िंदगी की तलाश का संक्षिप्त विवरण और लिंक यहाँ जोड़ें।",
+        b1Desc: "अग्निवंश की अनुगूँज का संक्षिप्त विवरण और लिंक यहाँ जोड़ें।",
+        b2Desc: "तुम्हारे बाद का संक्षिप्त विवरण और लिंक यहाँ जोड़ें।",
+        contactHeading: "संपर्क करें",
+        namePh: "आपका नाम",
+        emailPh: "आपका ईमेल",
+        msgPh: "आपका संदेश",
+        sendBtn: "संदेश भेजें",
+        footer: "© पूजा पटले। सर्वाधिकार सुरक्षित।",
+        sending: "भेजा जा रहा है...",
+        sent: "धन्यवाद — आपका संदेश भेज दिया गया है।",
+        error: "अभी संदेश नहीं भेजा जा सका, कृपया पुनः प्रयास करें।"
+      }
+    };
+
+    let currentLang = "en";
+    const buttons = document.querySelectorAll(".lang-btn");
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      document.documentElement.lang = lang === "hi" ? "hi" : "en";
+      document.body.classList.toggle("lang-hi", lang === "hi");
+
+      buttons.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
+      });
+
+      const dict = translations[lang];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.dataset.i18n;
+        if (dict[key]) el.textContent = dict[key];
+      });
+
+      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+        const key = el.dataset.i18nPlaceholder;
+        if (dict[key]) el.placeholder = dict[key];
+      });
     }
 
-    editor.addEventListener('input', updateLineNumbers);
-    editor.addEventListener('scroll', () => {
-      lineNumbers.scrollTop = editor.scrollTop;
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+
+    const form = document.getElementById("contact-form");
+    const statusEl = document.getElementById("form-status");
+
+    form.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const dict = translations[currentLang];
+      statusEl.textContent = dict.sending;
+
+      try {
+        const res = await fetch(form.action, {
+          method: form.method,
+          body: new FormData(form),
+          headers: { Accept: "application/json" }
+        });
+        if (res.ok) {
+          form.reset();
+          statusEl.textContent = dict.sent;
+        } else {
+          statusEl.textContent = dict.error;
+        }
+      } catch {
+        statusEl.textContent = dict.error;
+      }
     });
   </script>
 </body>
